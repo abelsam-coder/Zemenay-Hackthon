@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200&family=Overlock:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{url_for("static",filename="css/signup.css")}}">
+    <title>Document</title>
+    <style>
+        body{
+            background-image: url("{{url_for("static",filename="image/josue-valencia-pOwKTIgjKjU-unsplash.jpg")}}");
+            background-attachment:fixed;
+            background-size:cover;
+            background-position:top;
+        }
+    </style>
+</head>
+<body>
+    <center>  
+    </div>
+</center>
+    <center>
+    <div class="a">Chat System</div>
+    <div class="b">User System</div>
+    <div class="c">Post System</div>
+    <div class="d">Analytics System</div>
+    </center>
+    <div class="al">
+    <form action="/signup" method="post">
+        <h1>Create Your Account</h1>
+        {%with message = get_flashed_messages(with_categories=True)%}
+    {%if message%}
+    {%for cat,message in message%}
+    <div class="messag">
+    <p><i class="fas fa-exclamation-triangle"></i>
+ {{message}}</p>
+    </div>
+    {%endfor%}
+    {%endif%}
+    {%endwith%}
+        <label for="username">Username</label>
+        <input type="text" name="username" id="" placeholder="Abebe" required>
+        
+    
+        <label for="email">E-mail</label>
+        <input type="email" name="email" id="" placeholder="you@email.com" required>
+        <label for="password">Password</label>
+        <input type="password" minlength="8" name="password" id="" placeholder="......." required>
+        <input type="hidden" name="device" id="device">
+        <button type="submit">signup </button>
+        <span>Already have an account? <a href="/login">Login</a></span>
+    </form>
+    </div>
+    <script>
+        let a = navigator.platform;
+        document.getElementById('device').value = a;
+        console.log(a);
+        document.querySelector('.messag').addEventListener("animationend",function (){
+    this.style.display = "none"
+})
+document.querySelector("button").addEventListener("animationend",function () {
+    this.style.display = "none"
+})
+    </script>
+</body>
+</html>
